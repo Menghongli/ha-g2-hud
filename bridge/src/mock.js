@@ -1,4 +1,5 @@
 // A fake Home Assistant with plausible, slowly-drifting data. Run with MOCK=1.
+import { readFileSync } from 'node:fs';
 import { Gray } from './raster.js';
 
 const st = (entity_id, state, attributes = {}) => ({
@@ -93,7 +94,9 @@ export class MockHA {
   }
 
   // Synthetic "porch camera" frame: door, path, moving figure.
+  // MOCK_CAMERA_JPEG=/path/frame.jpg serves a real frame instead (used for README screenshots).
   async cameraSnapshot() {
+    if (process.env.MOCK_CAMERA_JPEG) return { type: 'image/jpeg', body: readFileSync(process.env.MOCK_CAMERA_JPEG) };
     const g = new Gray(320, 180);
     for (let y = 0; y < 180; y++) for (let x = 0; x < 320; x++) g.px[y * 320 + x] = 20 + Math.round(y / 6) + ((x * 7 + y * 13) % 11);
     g.fillRect(130, 30, 60, 110, 90); g.fillRect(136, 36, 48, 104, 50); g.circle(176, 90, 3, 200);

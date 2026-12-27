@@ -1,6 +1,6 @@
 // Camera frame → small greyscale PNG for the dashboard widget (the widget only
 // takes PNG, HA cameras serve JPEG). Cover-crops to w×h, box-filters down,
-// stretches contrast (2nd–98th percentile) so night frames stay readable on
+// stretches contrast (0.5th–99.5th percentile, close to the plugin's min–max) so night frames stay readable on
 // the 4-bit green display, and adds the same HUD corner ticks as the plugin.
 import jpeg from 'jpeg-js';
 import { encodePNG } from './raster.js';
@@ -27,7 +27,7 @@ export function jpegToThumb(buf, w, h) {
     }
   }
   const sorted = Float32Array.from(lum).sort();
-  const lo = sorted[Math.floor(sorted.length * 0.02)], hi = sorted[Math.floor(sorted.length * 0.98)];
+  const lo = sorted[Math.floor(sorted.length * 0.005)], hi = sorted[Math.floor(sorted.length * 0.995)];
   const k = 255 / Math.max(1, hi - lo);
   const px = new Uint8Array(w * h);
   for (let i = 0; i < px.length; i++) px[i] = Math.max(0, Math.min(255, (lum[i] - lo) * k));

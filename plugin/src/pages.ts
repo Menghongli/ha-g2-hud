@@ -274,7 +274,10 @@ function security(ctx: Ctx, s: Snapshot, f: Frame): PageSpec {
     { kind: 'text', id: 3, name: 'v', x: 148, y: f.top, w: 136, h: f.bottom - f.top, capture: true, content: rows.slice(0, n).map((r) => f.caps(r[1])).join('\n') },
   ];
   if (cam) {
-    const hint = ctx.camLive ? '● LIVE   hold = stop' : cams.length > 1 ? 'press = next   hold = live' : 'press = refresh   hold = live';
+    // all-caps themes are wider: keep the hint on one line
+    const hint = f.terminal
+      ? (ctx.camLive ? '● live  hold = stop' : cams.length > 1 ? 'press next  hold live' : 'hold = live')
+      : (ctx.camLive ? '● LIVE   hold = stop' : cams.length > 1 ? 'press = next   hold = live' : 'press = refresh   hold = live');
     const capY = f.top + 150;
     items.push(
       { kind: 'image', id: 4, name: 'cam', x: 288, y: f.top, w: 288, h: 144, key: `cam:${cam.id}:${ctx.camTick}`, load: () => ctx.api.cameraPng(288, 144, cam.id) },
