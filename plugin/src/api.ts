@@ -20,7 +20,7 @@ export class BridgeApi {
     return new Uint8Array(await r.arrayBuffer());
   }
 
-  chart(kind: 'power' | 'gauge' | 'rooms', w: number, h: number) {
+  chart(kind: 'power' | 'gauge', w: number, h: number) {
     return this.bytes(`/api/chart/${kind}.png?w=${w}&h=${h}`);
   }
 

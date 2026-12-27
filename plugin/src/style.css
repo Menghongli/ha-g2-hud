@@ -44,12 +44,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #g2 { position: absolute; left: 0; top: 0; width: 576px; height: 288px; transform-origin: 0 0; background: #000; overflow: hidden; }
 #g2::after { content: ''; position: absolute; inset: 0; pointer-events: none;
   background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); }
-.g2-text, .g2-list { position: absolute; color: var(--g2); font: 20px/27px 'SF Pro Text', system-ui, sans-serif;
+.g2-text { position: absolute; color: var(--g2); font: 20px/27px 'SF Pro Text', system-ui, sans-serif;
   white-space: pre-wrap; overflow: hidden; text-shadow: 0 0 6px rgba(77,255,122,.55); }
 .g2-border { border: 1px solid var(--g2-dim); border-radius: 6px; padding: 6px; }
 .g2-image { position: absolute; filter: sepia(1) hue-rotate(70deg) saturate(6) brightness(.95); image-rendering: auto; }
-.g2-li { padding: 2px 8px; border: 1px solid transparent; border-radius: 6px; white-space: nowrap; }
-.g2-li.sel { border-color: var(--g2); }
 
 #tabs { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; }
 #tabs button { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 4px; font-size: 11px; letter-spacing: .08em; color: var(--mute); }

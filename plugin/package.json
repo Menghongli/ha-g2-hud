@@ -10,7 +10,8 @@
     "build": "npm run configure && tsc --noEmit && vite build",
     "pack": "npm run build && evenhub pack app.json dist -o ha-g2-hud.ehpk",
     "doctor": "node scripts/doctor.mjs",
-    "release": "node scripts/release.mjs"
+    "release": "node scripts/release.mjs",
+    "shots": "node scripts/shots.mjs"
   },
   "dependencies": {
     "@evenrealities/even_hub_sdk": "^0.0.16"

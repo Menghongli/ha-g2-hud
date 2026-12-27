@@ -12,7 +12,7 @@ import { MockHA } from './mock.js';
 import { buildSnapshot, bucketize } from './model.js';
 import { widgetData } from './widget.js';
 import { thumbCache } from './camthumb.js';
-import { areaChart, ringGauge, barStack } from './raster.js';
+import { areaChart, ringGauge } from './raster.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { cfg, MOCK, isAddon, ha: haCfg, keys: KEYS, port: PORT } = loadConfig(ROOT);
@@ -101,7 +101,6 @@ const server = createServer(async (req, res) => {
       let g;
       if (kind === 'power') g = areaChart(w, h, [bucketize(s.energy.history, 24, 72), bucketize(s.energy.solarHistory, 24, 72)]);
       else if (kind === 'gauge') g = ringGauge(Math.min(w, h), (s.energy.power ?? 0) / s.energy.powerMax, s.energy.solar != null ? s.energy.solar / s.energy.powerMax : null);
-      else if (kind === 'rooms') g = barStack(w, h, s.rooms.map((r) => ({ v: r.temp, target: r.target })), cfg.roomRange?.[0] ?? 14, cfg.roomRange?.[1] ?? 26);
       else return send(res, 404, { error: 'unknown chart' });
       return send(res, 200, g.toPNG(), 'image/png');
     }

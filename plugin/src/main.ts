@@ -165,11 +165,6 @@ async function main() {
   }
 
   bridge?.onEvenHubEvent((ev: EvenHubEvent) => {
-    if (ev.listEvent) {
-      const t = ev.listEvent.eventType ?? OsEventTypeList.CLICK_EVENT;
-      if (t === OsEventTypeList.CLICK_EVENT) onGesture('press');
-      return;
-    }
     if (ev.textEvent) {
       const t = ev.textEvent.eventType;
       if (t === OsEventTypeList.SCROLL_BOTTOM_EVENT) onGesture('next');
@@ -203,8 +198,12 @@ async function main() {
   });
 
   await refresh();
-  const startPage = Number(new URLSearchParams(location.search).get('page'));
-  if (startPage) goto(startPage); // dev convenience: ?page=2
+  // dev conveniences: ?page=2 opens the third page, ?theme=wasteland previews a theme
+  const qs = new URLSearchParams(location.search);
+  const qTheme = qs.get('theme');
+  if (qTheme && (THEMES as readonly string[]).includes(qTheme)) { ctx.theme = qTheme as Theme; ui.update(ctx); render(); }
+  const startPage = Number(qs.get('page'));
+  if (startPage) goto(startPage);
   setInterval(() => { if (foreground) refresh(); }, POLL_MS);
   // Camera page: refresh the frame every 20s.
   setInterval(() => { if (foreground && !ctx.camLive && PAGES[ctx.page] === 'SECURITY') { ctx.camTick++; render(); } }, 20000);

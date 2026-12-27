@@ -9,10 +9,6 @@
   ],
   "timezone": "Asia/Shanghai",
   "powerMax": 6000,
-  "roomRange": [
-    14,
-    28
-  ],
   "lowBattery": 15,
   "allowUnlock": false,
   "entities": {

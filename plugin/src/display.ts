@@ -4,7 +4,7 @@
 // and mirrors everything into a DOM preview on the phone.
 import {
   type EvenAppBridge, CreateStartUpPageContainer, RebuildPageContainer, TextContainerProperty,
-  TextContainerUpgrade, ListContainerProperty, ListItemContainerProperty, ImageContainerProperty,
+  TextContainerUpgrade, ImageContainerProperty,
   ImageRawDataUpdate, ImageRawDataUpdateResult, StartUpPageCreateResult,
 } from '@evenrealities/even_hub_sdk';
 
@@ -12,18 +12,17 @@ export const W = 576, H = 288;
 
 interface Box { id: number; name: string; x: number; y: number; w: number; h: number }
 export interface TextSpec extends Box { kind: 'text'; content: string; color?: number; border?: number; /** inner padding (default 6 with border, 0 without) */ pad?: number; capture?: boolean }
-export interface ListSpec extends Box { kind: 'list'; items: string[]; capture?: boolean }
 export interface ImageSpec extends Box {
   kind: 'image';
   /** Changes in `key` trigger a re-fetch + push. */
   key: string;
   load: () => Promise<Uint8Array>;
 }
-export type Spec = TextSpec | ListSpec | ImageSpec;
+export type Spec = TextSpec | ImageSpec;
 export interface PageSpec { key: string; items: Spec[] }
 
 const layoutSig = (p: PageSpec) =>
-  p.key + '|' + p.items.map((c) => `${c.kind}:${c.id}:${c.name}:${c.x},${c.y},${c.w},${c.h}:${c.kind === 'list' ? c.items.join('\u0001') : ''}${c.kind === 'text' ? `:${c.border ?? 0}:${c.pad ?? ''}` : ''}`).join(';');
+  p.key + '|' + p.items.map((c) => `${c.kind}:${c.id}:${c.name}:${c.x},${c.y},${c.w},${c.h}:${c.kind === 'text' ? `:${c.border ?? 0}:${c.pad ?? ''}` : ''}`).join(';');
 
 export class Display {
   private created = false;
@@ -57,17 +56,10 @@ export class Display {
       content: c.content.slice(0, 1000), isEventCapture: c.capture ? 1 : 0, textColor: c.color ?? 4,
       borderWidth: c.border ? 1 : 0, borderColor: c.border ?? 0, borderRadius: c.border ? 6 : 0, paddingLength: c.pad ?? (c.border ? 6 : 0),
     }));
-    const listObject = page.items.filter((c): c is ListSpec => c.kind === 'list').map((c) => new ListContainerProperty({
-      containerID: c.id, containerName: c.name, xPosition: c.x, yPosition: c.y, width: c.w, height: c.h,
-      isEventCapture: c.capture ? 1 : 0, borderWidth: 0, paddingLength: 4,
-      itemContainer: new ListItemContainerProperty({
-        itemCount: c.items.length, itemWidth: c.w - 8, isItemSelectBorderEn: 1, itemName: c.items.map((s) => s.slice(0, 64)),
-      }),
-    }));
     const imageObject = page.items.filter((c): c is ImageSpec => c.kind === 'image').map((c) => new ImageContainerProperty({
       containerID: c.id, containerName: c.name, xPosition: c.x, yPosition: c.y, width: c.w, height: c.h,
     }));
-    const body = { containerTotalNum: textObject.length + listObject.length + imageObject.length, textObject, listObject, imageObject };
+    const body = { containerTotalNum: textObject.length + imageObject.length, textObject, listObject: [], imageObject };
 
     if (!this.created) {
       const r = await this.bridge.createStartUpPageContainer(new CreateStartUpPageContainer(body));
@@ -139,13 +131,6 @@ export class Mirror {
       this.root.appendChild(el);
       this.nodes.set(c.name, el);
       if (c.kind === 'text') this.text(c);
-      if (c.kind === 'list') {
-        el.replaceChildren(...c.items.map((s, i) => {
-          const li = document.createElement('div');
-          li.className = 'g2-li'; li.textContent = s; li.dataset.i = String(i);
-          return li;
-        }));
-      }
     }
   }
 
@@ -163,7 +148,4 @@ export class Mirror {
     el.src = URL.createObjectURL(new Blob([png as BlobPart], { type: 'image/png' }));
   }
 
-  selectListItem(i: number) {
-    this.root.querySelectorAll('.g2-li').forEach((n) => n.classList.toggle('sel', (n as HTMLElement).dataset.i === String(i)));
-  }
 }

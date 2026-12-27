@@ -20,24 +20,24 @@
 
 1. **小组件**由 Even App 原生轮询一个 HTTPS 地址，只做字段映射，不能拼字符串，所以必须有服务端把数据格式化好。
 2. HA 的长期 token 不该放到手机或眼镜上。Bridge 用一个独立的 access key，并且只放行白名单里的服务（开关灯、场景、脚本……）。解锁门锁默认关闭（`allowUnlock: false`）。
-3. 眼镜是 4-bit 灰度，图表直接在 Bridge 里画成刚好容器尺寸的灰度 PNG。Bridge 零依赖，PNG 编码器是自己写的。
+3. 眼镜是 4-bit 灰度，图表直接在 Bridge 里画成刚好容器尺寸的灰度 PNG。PNG 编码器是自己写的，Bridge 只依赖一个纯 JS 的 JPEG 解码库（`jpeg-js`，用来把摄像头画面转成小组件能用的 PNG）。
 
 ## 眼镜上的 5 个页面（576×288）
 
 | 页面 | 内容 | 截图 |
 |---|---|---|
 | **HOME** | 室内外温湿度、实时功率（块状条）、光伏、今日电量、安防、谁在家；右侧 24h 功率曲线（亮=负载，暗=光伏），下方告警 | ![](docs/page0.png) |
-| **CLIMATE** | 每个房间的温度、温度条、目标温度、加热/制冷状态、湿度 | ![](docs/page1.png) |
+| **CLIMATE** | 总览（平均温度、温度范围、开着几台空调），每个房间一行：温度、空调状态（▲ 制热 / ▼ 制冷 / ○ 关），开着时显示目标温度 | ![](docs/page1.png) |
 | **ENERGY** | 环形仪表（外圈负载，内圈光伏）、24h 曲线、今日/峰值/净功率 | ![](docs/page2.png) |
 | **SECURITY** | 布防状态、门锁、门窗；右侧摄像头快照（灰度、拉伸对比度、HUD 角框），每 20s 刷新；可在多个摄像头间切换，长按进入实时模式 | ![](docs/page3.png) |
-| **CONTROL** | 滑动移动光标 ▶，单击执行开关、场景或脚本；每屏 8 项，跟着光标滚动，右上角显示位置 | ![](docs/page4.png) |
+| **CONTROL** | 滑动移动光标 ▶；单击选中（光标变 ?），3 秒内再单击才执行开关、场景或脚本，防止误触；列表跟着光标滚动，右上角显示位置 | ![](docs/page4.png) |
 
 ### 手势
 
 | 手势（镜腿或 R1 戒指） | 作用 |
 |---|---|
 | 下滑 / 上滑 | 下一页 / 上一页（在 CONTROL 页移动光标） |
-| 单击 | HOME → 跳到 CONTROL；SECURITY → 切到下一个摄像头；CONTROL → 执行选中项；离线时 → 重试 |
+| 单击 | HOME → 跳到 CONTROL；SECURITY → 切到下一个摄像头；CONTROL → 选中 / 再按一次确认执行；离线时 → 重试 |
 | 双击 | 在 HOME 页弹出退出确认，在其他页返回 HOME |
 | 长按 | SECURITY → 开关摄像头实时模式（上一帧传完就拉下一帧，最快 1.5s 一帧；离开该页自动关闭） |
 
@@ -52,6 +52,12 @@
 | **CLASSIC** | 简洁 HUD：一行标题（页名、页码圆点、时间） |
 | **TERMINAL** | 复古终端：方框标签栏 + 底部状态栏（本页关键数字 + 时间） |
 | **WASTELAND** | 废土腕表风：标签串在横线上、全大写、底部三格分段状态栏、开机自检画面 |
+
+| | HOME | CLIMATE | SECURITY |
+|---|---|---|---|
+| **CLASSIC** | ![](docs/theme-classic-home.png) | ![](docs/theme-classic-climate.png) | ![](docs/theme-classic-security.png) |
+| **TERMINAL** | ![](docs/theme-terminal-home.png) | ![](docs/theme-terminal-climate.png) | ![](docs/theme-terminal-security.png) |
+| **WASTELAND** | ![](docs/theme-wasteland-home.png) | ![](docs/theme-wasteland-climate.png) | ![](docs/theme-wasteland-security.png) |
 
 TERMINAL / WASTELAND 下 CLIMATE 页改成两列，8 个房间全部显示。
 
@@ -90,7 +96,8 @@ cd bridge && npm run mock                      # 假的 HA 数据，监听 :8787
 cd plugin && npm i
 echo 'VITE_BRIDGE_URL=http://localhost:8787' > .env
 npm run dev                                    # 浏览器打开 http://localhost:5173
-# 键盘：↑/↓ 滑动，Enter 单击，Backspace 双击，L 长按；?page=2 直接打开第 3 页
+# 键盘：↑/↓ 滑动，Enter 单击，Backspace 双击，L 长按；?page=2 直接打开第 3 页，?theme=wasteland 预览主题
+npm run shots                                  # 用模拟数据重新生成 docs/ 里的预览图（需要 Chrome）
 ```
 
 ### 在真机上调试（不用打包）
@@ -114,7 +121,7 @@ npx evenhub qr --url http://<电脑局域网IP>:5173      # Even App 扫码侧�
 
 ```
 repository.yaml  让 HA 能把本仓库添加为加载项仓库
-bridge/   Node 22，零依赖；同时也是 HA 加载项（config.yaml / DOCS.md）
+bridge/   Node 22，只依赖 jpeg-js；同时也是 HA 加载项（config.yaml / DOCS.md）
   src/config.js    三种运行方式的配置：加载项（Supervisor token）/ config.json / MOCK；没有密钥时自动生成
   src/ha.js        HA WebSocket 订阅 + REST（服务调用、历史、摄像头），自动重连
   src/model.js     状态 → snapshot（自动发现 + 告警规则）
@@ -132,6 +139,7 @@ plugin/   Vite + TypeScript + @evenrealities/even_hub_sdk 0.0.16
   scripts/configure.mjs  从 .env 生成 app.json、小组件 manifest、合规图标
   scripts/doctor.mjs     端到端体检（HTTPS、鉴权、CORS、小组件数据限制、CLI 登录）
   scripts/release.mjs    打包 → 首次 create / 之后 upload →（可选）推到 Beta
+  scripts/shots.mjs      用模拟数据 + 无头 Chrome 重新生成 docs/ 预览图
 docs/SELF_HOSTING.md     自部署完整指南
 ```
 
@@ -148,7 +156,7 @@ docs/SELF_HOSTING.md     自部署完整指南
   * 填密钥后能连上 Bridge。
   * 在眼镜上下滑能翻页：文本容器在内容没有溢出时，也会触发 `SCROLL_TOP/BOTTOM`。
   * 眼镜上能显示图片：曲线图、环形仪表盘、摄像头画面。
-  * CONTROL 页单击能切换开关，顶部有提示，状态会更新，光标会留在原来那一项。原生列表容器重建后光标会回到第一项，所以 CONTROL 页改用文本容器自己画光标，用增量更新来刷新，不再重建列表。
+  * CONTROL 页能切换开关，状态会更新，光标会留在原来那一项。原生列表容器重建后光标会回到第一项，所以 CONTROL 页改用文本容器自己画光标，用增量更新来刷新。
   * 中文能正常显示（HA 区域名、实体名、告警文字）。
   * 三个主题都能正常显示，容器边框（`borderWidth` / `borderRadius` / `paddingLength`）在眼镜上能正常渲染。
   * 长按事件（`LONG_PRESS_EVENT`）能传到插件：SECURITY 页长按开关摄像头实时模式；单击切换摄像头。

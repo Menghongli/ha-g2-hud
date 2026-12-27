@@ -199,23 +199,6 @@ export function ringGauge(size, value, inner) {
   return g;
 }
 
-/** Horizontal bars (e.g. per-room temperatures). values: [{v, target?}], range [lo,hi]. */
-export function barStack(w, h, values, lo, hi) {
-  const g = new Gray(w, h);
-  const n = Math.max(1, values.length), rowH = h / n;
-  values.forEach((it, i) => {
-    const y = Math.round(i * rowH + rowH * 0.3), bh = Math.max(3, Math.round(rowH * 0.4));
-    g.fillRect(0, y, w, bh, 30);
-    const f = Math.max(0, Math.min(1, ((it.v ?? lo) - lo) / (hi - lo || 1)));
-    for (let x = 0; x < Math.round(w * f); x++) g.fillRect(x, y, 1, bh, Math.round(90 + 165 * (x / w)));
-    if (it.target != null) {
-      const tx = Math.round(w * Math.max(0, Math.min(1, (it.target - lo) / (hi - lo || 1))));
-      g.fillRect(tx - 1, y - 3, 2, bh + 6, 255);
-    }
-  });
-  return g;
-}
-
 /**
  * Even Hub app icon: 24×24 PNG, only #F4F4F4 or transparent, drawn in whole 2×2 blocks.
  * `rows` is a 12×12 bitmap ('#' = lit) that is doubled to 24×24.
