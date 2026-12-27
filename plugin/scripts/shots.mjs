@@ -69,7 +69,7 @@ async function shot(file, query) {
 
 mkdirSync(out, { recursive: true });
 const PAGES = ['home', 'climate', 'energy', 'security', 'control'];
-for (let i = 0; i < PAGES.length; i++) await shot(`page${i}.png`, `page=${i}`); // classic (README table)
+for (let i = 0; i < PAGES.length; i++) await shot(`page${i}.png`, `theme=wasteland&page=${i}`); // README page table
 for (const theme of ['classic', 'terminal', 'wasteland'])
   for (const [i, p] of [[0, 'home'], [1, 'climate'], [3, 'security']]) await shot(`theme-${theme}-${p}.png`, `theme=${theme}&page=${i}`);
 
