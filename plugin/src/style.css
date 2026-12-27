@@ -1,0 +1,95 @@
+:root {
+  --bg: #07090a; --panel: #0e1312; --line: #1c2624; --text: #d8e6e1; --mute: #6f827c;
+  --g2: #4dff7a; --g2-dim: #1d6b35; --warn: #ffb547; --bad: #ff5d5d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+/* The Even app WebView may disable document scrolling, so scroll an explicit container instead. */
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body {
+  background: radial-gradient(120% 60% at 50% -10%, #0f2a1b 0%, var(--bg) 60%) fixed, var(--bg);
+  color: var(--text); font: 15px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', system-ui, sans-serif;
+}
+#app {
+  height: 100%; width: 100%;
+  overflow-y: auto; overflow-x: hidden; overflow-x: clip; /* clip = no horizontal scroll at all, even programmatic */
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y;
+  display: flex; flex-direction: column; align-items: stretch;
+  padding: 16px 14px 32px;
+  padding-top: max(16px, env(safe-area-inset-top));
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+}
+#app > * { flex: none; width: 100%; min-width: 0; max-width: 100%; }
+/* Not connected yet: bring the key form to the top. */
+body.needs-key .settings { order: -1; border-color: var(--warn); }
+body.needs-key .top { order: -2; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.top { display: flex; flex-wrap: wrap; row-gap: 6px; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.brand { font-weight: 700; letter-spacing: .08em; display: flex; align-items: center; gap: 8px; }
+.brand small { color: var(--mute); font-weight: 500; letter-spacing: 0; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--g2); box-shadow: 0 0 12px var(--g2); animation: pulse 2.4s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.chips { display: flex; gap: 6px; min-width: 0; max-width: 100%; }
+.chip { font-size: 12px; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--mute); max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip.ok { color: var(--g2); border-color: var(--g2-dim); }
+.chip.bad { color: var(--bad); border-color: #5a2323; }
+
+.card { background: color-mix(in srgb, var(--panel) 85%, transparent); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 12px; backdrop-filter: blur(8px); }
+.label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-bottom: 8px; }
+
+/* Glasses mirror — 576×288 canvas, scaled */
+#g2-wrap { position: relative; width: 100%; overflow: hidden; border-radius: 10px; background: #000;
+  box-shadow: inset 0 0 0 1px #133, 0 0 40px -10px rgba(77,255,122,.25); }
+#g2 { position: absolute; left: 0; top: 0; width: 576px; height: 288px; transform-origin: 0 0; background: #000; overflow: hidden; }
+#g2::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); }
+.g2-text, .g2-list { position: absolute; color: var(--g2); font: 20px/27px 'SF Pro Text', system-ui, sans-serif;
+  white-space: pre-wrap; overflow: hidden; text-shadow: 0 0 6px rgba(77,255,122,.55); }
+.g2-border { border: 1px solid var(--g2-dim); border-radius: 6px; padding: 6px; }
+.g2-image { position: absolute; filter: sepia(1) hue-rotate(70deg) saturate(6) brightness(.95); image-rendering: auto; }
+.g2-li { padding: 2px 8px; border: 1px solid transparent; border-radius: 6px; white-space: nowrap; }
+.g2-li.sel { border-color: var(--g2); }
+
+#tabs { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; }
+#tabs button { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 4px; font-size: 11px; letter-spacing: .08em; color: var(--mute); }
+#tabs button.on { color: var(--g2); border-color: var(--g2-dim); background: rgba(77,255,122,.06); }
+.pad { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; margin-top: 8px; }
+.pad button { background: #111917; border: 1px solid var(--line); border-radius: 8px; padding: 8px 2px; font-size: 12px; }
+.pad button:active { background: #16251d; }
+
+.tiles { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; margin-bottom: 12px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; min-width: 0; }
+.tile span { font-size: 11px; color: var(--mute); letter-spacing: .1em; text-transform: uppercase; }
+.tile b { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tile small { color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.controls { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; }
+.ctl { display: flex; align-items: center; gap: 8px; text-align: left; background: #0b100f; border: 1px solid var(--line); border-radius: 12px; padding: 10px; transition: .2s; min-width: 0; }
+.ctl i { width: 8px; height: 8px; border-radius: 50%; background: #2a3532; flex: none; }
+.ctl span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ctl em { font-style: normal; font-size: 11px; color: var(--mute); }
+.ctl.on { border-color: var(--g2-dim); background: rgba(77,255,122,.07); }
+.ctl.on i { background: var(--g2); box-shadow: 0 0 8px var(--g2); }
+.ctl.on em { color: var(--g2); }
+.ctl.na { opacity: .4; }
+.ctl.busy { opacity: .6; }
+
+.settings .row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.settings .row > span { color: var(--mute); font-size: 13px; }
+.settings code { font-size: 12px; color: var(--text); word-break: break-all; }
+.settings input { flex: 1; min-width: 0; background: #070b0a; border: 1px solid var(--line); border-radius: 10px; padding: 10px; color: var(--text); font: inherit; font-size: 16px; /* <16px makes iOS zoom on focus */ }
+.settings button { background: var(--g2); color: #04140a; border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 650; }
+.hint { color: var(--mute); font-size: 12px; margin: 0; }
+
+/* theme picker */
+.themes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.themes button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; background: #0d1310; border: 1px solid var(--line); border-radius: 10px; padding: 10px; color: inherit; min-width: 0; }
+.themes b { font: 700 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; }
+.themes small { font-size: 11px; opacity: .6; line-height: 1.25; }
+.themes button.on { border-color: var(--g2); background: rgba(77,255,122,.08); color: var(--g2); }
+
+/* phone chrome follows the glasses theme a little */
+body[data-theme="terminal"], body[data-theme="wasteland"] { font-family: ui-monospace, Menlo, monospace; }
+body[data-theme="wasteland"] .label, body[data-theme="wasteland"] #tabs button { text-transform: uppercase; letter-spacing: .12em; }
+body[data-theme="wasteland"] .card { border-color: var(--g2-dim); border-radius: 4px; box-shadow: inset 0 0 24px rgba(77,255,122,.05); }

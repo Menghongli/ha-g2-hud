@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>HA HUD</title>
+</head>
+<body>
+<main id="app">
+  <header class="top">
+    <div class="brand"><span class="dot"></span>HA&nbsp;HUD <small>for Even G2</small></div>
+    <div class="chips"><span id="glasses-state" class="chip"></span><span id="conn" class="chip">Connecting…</span></div>
+  </header>
+
+  <section class="card">
+    <div class="label">On your glasses</div>
+    <div id="g2-wrap"><div id="g2"></div></div>
+    <nav id="tabs"></nav>
+    <div class="pad">
+      <button data-g="prev">▲ Swipe up</button>
+      <button data-g="press">● Press</button>
+      <button data-g="double">●● Double</button>
+      <button data-g="long">━ Hold</button>
+      <button data-g="next">▼ Swipe down</button>
+    </div>
+  </section>
+
+  <section id="tiles" class="tiles"></section>
+
+  <section class="card">
+    <div class="label">Quick controls</div>
+    <div id="controls" class="controls"></div>
+  </section>
+
+  <section class="card theme-card">
+    <div class="label">Glasses theme</div>
+    <div class="themes" id="themes">
+      <button data-t="classic"><b>CLASSIC</b><small>Clean HUD</small></button>
+      <button data-t="terminal"><b>TERMINAL</b><small>Boxed tabs &amp; status bar</small></button>
+      <button data-t="wasteland"><b>WASTELAND</b><small>Retro wrist computer</small></button>
+    </div>
+  </section>
+  <section class="card settings">
+    <div class="label">Bridge</div>
+    <div class="row"><span>Endpoint</span><code id="bridge-url"></code></div>
+    <div class="row">
+      <input id="key" type="password" placeholder="Bridge access key" autocomplete="off" />
+      <button id="save-key">Save</button>
+    </div>
+    <p class="hint">The key is stored in the Even app. The dashboard widget reads it from there too.</p>
+  </section>
+</main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

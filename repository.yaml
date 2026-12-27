@@ -1,0 +1,4 @@
+# Lets Home Assistant add this Git repo as an add-on repository (Settings → Add-ons → Add-on Store → ⋮ → Repositories).
+name: HA HUD for Even G2
+url: https://github.com/Menghongli/ha-g2-hud
+maintainer: Menghongli

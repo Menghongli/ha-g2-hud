@@ -1,0 +1,27 @@
+name: HA-G2 Bridge
+version: "1.0.0"
+slug: ha_g2_bridge
+description: Serves Home Assistant to the HA HUD app on Even Realities G2 glasses (HUD + dashboard widget).
+url: https://github.com/Menghongli/ha-g2-hud
+arch: [aarch64, amd64, armv7]
+startup: application
+boot: auto
+init: false
+homeassistant_api: true
+ports:
+  8787/tcp: 8787
+ports_description:
+  8787/tcp: Bridge API (put HTTPS in front of it, see docs/SELF_HOSTING.md)
+map:
+  - type: addon_config
+    read_only: true
+options:
+  access_key: ""
+  timezone: ""
+  power_max: 6000
+  allow_unlock: false
+schema:
+  access_key: password?
+  timezone: str?
+  power_max: int(500,100000)
+  allow_unlock: bool

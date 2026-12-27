@@ -1,0 +1,32 @@
+{
+  "card": {
+    "containerTotalNum": 7,
+    "textObject": [
+      { "containerID": 1, "containerName": "title",    "xPosition": 12,  "yPosition": 6,   "width": 328, "height": 28,  "content": "" },
+      { "containerID": 2, "containerName": "sub",      "xPosition": 12,  "yPosition": 34,  "width": 328, "height": 28,  "content": "" },
+      { "containerID": 3, "containerName": "statsK",   "xPosition": 12,  "yPosition": 70,  "width": 68,  "height": 212, "content": "" },
+      { "containerID": 4, "containerName": "statsV",   "xPosition": 90,  "yPosition": 70,  "width": 144, "height": 212, "content": "" },
+      { "containerID": 5, "containerName": "gaugeLbl", "xPosition": 236, "yPosition": 172, "width": 112, "height": 30,  "content": "" }
+    ],
+    "imageObject": [
+      { "containerID": 6, "containerName": "gauge", "xPosition": 240, "yPosition": 70,  "width": 100, "height": 100 },
+      { "containerID": 7, "containerName": "spark", "xPosition": 240, "yPosition": 206, "width": 100, "height": 76 }
+    ]
+  },
+  "expanded": {
+    "containerTotalNum": 9,
+    "textObject": [
+      { "containerID": 1, "containerName": "title",    "xPosition": 16,  "yPosition": 6,   "width": 544, "height": 28,  "content": "" },
+      { "containerID": 2, "containerName": "sub",      "xPosition": 16,  "yPosition": 34,  "width": 544, "height": 28,  "content": "" },
+      { "containerID": 3, "containerName": "statsK",   "xPosition": 16,  "yPosition": 70,  "width": 68,  "height": 212, "content": "" },
+      { "containerID": 4, "containerName": "statsV",   "xPosition": 94,  "yPosition": 70,  "width": 132, "height": 212, "content": "" },
+      { "containerID": 5, "containerName": "roomsK",   "xPosition": 232, "yPosition": 70,  "width": 96,  "height": 212, "content": "" },
+      { "containerID": 6, "containerName": "roomsV",   "xPosition": 330, "yPosition": 70,  "width": 118, "height": 212, "content": "" },
+      { "containerID": 7, "containerName": "gaugeLbl", "xPosition": 456, "yPosition": 172, "width": 116, "height": 30,  "content": "" }
+    ],
+    "imageObject": [
+      { "containerID": 8, "containerName": "gauge", "xPosition": 462, "yPosition": 70,  "width": 100, "height": 100 },
+      { "containerID": 9, "containerName": "spark", "xPosition": 462, "yPosition": 206, "width": 100, "height": 76 }
+    ]
+  }
+}

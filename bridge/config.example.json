@@ -1,0 +1,71 @@
+{
+  "ha": {
+    "url": "http://homeassistant.local:8123",
+    "token": "PASTE_A_LONG_LIVED_ACCESS_TOKEN"
+  },
+  "port": 8787,
+  "keys": [
+    "change-me-to-a-long-random-string"
+  ],
+  "timezone": "Asia/Shanghai",
+  "powerMax": 6000,
+  "roomRange": [
+    14,
+    28
+  ],
+  "lowBattery": 15,
+  "allowUnlock": false,
+  "entities": {
+    "weather": "weather.home",
+    "indoor": {
+      "temp": "sensor.living_temperature",
+      "humidity": "sensor.living_humidity"
+    },
+    "rooms": [
+      {
+        "label": "Living",
+        "climate": "climate.living"
+      },
+      {
+        "label": "Bedroom",
+        "temp": "sensor.bedroom_temperature",
+        "humidity": "sensor.bedroom_humidity"
+      }
+    ],
+    "power": "sensor.house_power",
+    "solar": "sensor.solar_power",
+    "energyToday": "sensor.energy_today",
+    "alarm": "alarm_control_panel.home",
+    "locks": [
+      "lock.front_door"
+    ],
+    "openings": [
+      "binary_sensor.back_door",
+      "binary_sensor.kitchen_window"
+    ],
+    "camera": "camera.front_door",
+    "people": [
+      "person.alex",
+      "person.sam"
+    ],
+    "controls": [
+      {
+        "entity": "light.living",
+        "label": "Living Light"
+      },
+      {
+        "entity": "switch.coffee",
+        "label": "Coffee"
+      },
+      {
+        "entity": "scene.movie",
+        "label": "Movie Night"
+      },
+      "script.leave_home"
+    ]
+  },
+  "widget": {
+    "image": "camera.front_door",
+    "imageLabel": "Door"
+  }
+}

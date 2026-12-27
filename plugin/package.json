@@ -1,0 +1,23 @@
+{
+  "name": "ha-g2-hud",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "configure": "node scripts/configure.mjs",
+    "dev": "npm run configure && vite --host 0.0.0.0 --port 5173 --strictPort",
+    "qr": "evenhub qr --port 5173",
+    "build": "npm run configure && tsc --noEmit && vite build",
+    "pack": "npm run build && evenhub pack app.json dist -o ha-g2-hud.ehpk",
+    "doctor": "node scripts/doctor.mjs",
+    "release": "node scripts/release.mjs"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "^0.0.16"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "^0.3.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,6 @@
+services:
+  ha-g2-bridge:
+    build: .
+    restart: unless-stopped
+    ports: ["8787:8787"]
+    volumes: ["./config.json:/app/config.json:ro"]

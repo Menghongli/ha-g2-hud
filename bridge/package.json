@@ -1,0 +1,19 @@
+{
+  "name": "ha-g2-bridge",
+  "version": "1.0.0",
+  "description": "Home Assistant → Even Realities G2 bridge (plugin API + dashboard widget endpoint)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.4"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "mock": "MOCK=1 node src/server.js",
+    "test": "node --test",
+    "keygen": "node -e \"console.log(require('crypto').randomBytes(24).toString('base64url'))\""
+  },
+  "dependencies": {
+    "jpeg-js": "0.4.4"
+  }
+}
