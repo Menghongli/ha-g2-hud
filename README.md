@@ -2,7 +2,7 @@
 
 把 Home Assistant 放进 G2 眼镜里：一个 **5 页的绿光 HUD 插件** + 一个 **看板（Dashboard）小组件**，再配一个跑在家里的 **Bridge** 服务。
 
-![HUD](docs/page0.png)
+![HUD](docs/theme-wasteland-security.png)
 
 ## 架构
 
